@@ -1,6 +1,17 @@
-# nextAI
+# nextAI: chat with your PDFs
 
-A full-stack AI application for asking questions about an uploaded PDF, rebuilt as a reproduction of a project I made earlier.
+Upload a PDF and ask questions by typing or speaking. Every question gets two answers side by side:
+one grounded in the document (RAG with LangChain and OpenAI embeddings) and one from a live web search
+made through a Model Context Protocol (MCP) tool server.
+
+![React 19](https://img.shields.io/badge/React-19-61DAFB) ![Express 5](https://img.shields.io/badge/Express-5-000000) ![LangChain](https://img.shields.io/badge/LangChain-RAG-1C3C3C) ![MCP](https://img.shields.io/badge/MCP-tool%20server-6E56CF)
+
+## Highlights
+
+- **RAG pipeline**: PDF to per-page documents, chunking, OpenAI embeddings, retrieval and a grounded answer.
+- **MCP client and server**: the Express API starts its own MCP server over stdio, calls its `search_web` tool (SerpApi) and has the model summarise the results.
+- **Voice mode**: speech-to-text questions and spoken answers in the browser.
+- **Documented behaviour**: architecture diagrams, measured failure handling and a five-minute demo script in [`docs/`](docs/).
 
 ## Tech stack
 
